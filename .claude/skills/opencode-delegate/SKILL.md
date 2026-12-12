@@ -43,10 +43,11 @@ for a reason you can name. `glm-5.3` is the standing second choice when deepseek
 | `opencode.json(c)` | Project (walks up to worktree root) then global `<config dir>/opencode.jsonc` — deep-merged, project wins |
 
 The config dir is `~/.config/opencode` (tracked in dotfiles) unless `OPENCODE_CONFIG_DIR` says
-otherwise — and **Orca sets it** to its own hooks directory for every terminal it hosts, so a
-dispatch from an Orca-hosted session reads Orca's `AGENTS.md` and plugins, not the user's
-(`opencode debug paths` shows which). Skills and `OPENCODE_CONFIG_CONTENT` are unaffected; the
-global rtk plugin is the main thing that goes missing.
+otherwise. Orca 1.4.304 leaves it unset and writes its own status plugin into
+`~/.config/opencode/plugins/`, so a dispatch from an Orca-hosted session loads the global rtk
+plugin too (verified 2026-12-12: `ls -la .` came back in rtk's format). In September 2026 Orca
+pointed `OPENCODE_CONFIG_DIR` at a private hooks directory, which hid the rtk plugin. If the
+rtk rewrite goes missing, read `echo $OPENCODE_CONFIG_DIR` first.
 
 **Invisible: `CLAUDE.md`, and every plugin skill under `~/.claude/plugins/` (superpowers, ponytail).**
 That second group is the one that bites, because those skills look invocable from this

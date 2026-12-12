@@ -14,7 +14,9 @@ echo "🔄 Updating dotfiles from current system..."
 echo ""
 echo "🍺 Updating Brewfile..."
 cd "$DOTFILES_DIR"
-if brew bundle dump --force --file=Brewfile.new 2>/dev/null; then
+# 種別を指定して dump する。指定しないと `cursor --list-extensions` が呼ばれ、~/.local/bin/cursor（cursor-agent のシム）が
+# IDE を見つけられずに dump 全体が失敗する
+if brew bundle dump --force --formula --cask --tap --mas --file=Brewfile.new; then
     # Brewfile には「なぜ brew に置かないか」等の注記が手書きで入っているので dump で上書きしない。
     # 差分だけ見せて、取り込むものは手で Brewfile に足す
     if diff -u Brewfile Brewfile.new > /dev/null; then
@@ -26,7 +28,7 @@ if brew bundle dump --force --file=Brewfile.new 2>/dev/null; then
         rm "Brewfile.new"
     fi
 else
-    echo "⚠️  Could not update Brewfile (Homebrew not available)"
+    echo "⚠️  brew bundle dump failed (see the error above)"
 fi
 
 # Check for changes

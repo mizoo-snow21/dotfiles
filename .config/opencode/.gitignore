@@ -1,3 +1,5 @@
 node_modules/
 package-lock.json
 bun.lock
+# Orca が書き出して自分で更新する状態通知プラグイン
+plugins/orca-opencode*-status*
