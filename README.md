@@ -10,7 +10,7 @@ Personal dotfiles for macOS development environment.
 - **`.config/mise`** - mise (development environment manager) configuration
 - **`.config/ghostty`** - Terminal configuration
 - **`.config/rtk`** - rtk (token-compression proxy) configuration
-- **`.config/opencode`** - opencode configuration and its rtk plugin (v2 plugin API)
+- **`.config/opencode`** - opencode configuration and its rtk plugin (v2 plugin API). Orca writes its own status plugin into `plugins/`, and git ignores that plugin
 - **`.claude`** - Claude Code settings, skills, agents and hooks
 - **`.agents`** - Agent skills installed by the `skills` CLI, with their lockfile
 - **`.codex`** - Codex CLI `config.toml`, `AGENTS.md` and `rules/` (linked per file; `auth.json`, sessions and `hooks.json`, which Orca generates, stay local)
