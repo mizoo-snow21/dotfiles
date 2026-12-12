@@ -172,7 +172,7 @@ cd ~/dotfiles
 # Shell files are symlinks into this repo — edit them in place, nothing to copy
 
 # Compare the Brewfile with what is installed (do not overwrite it)
-brew bundle dump --force --file=Brewfile.new && diff -u Brewfile Brewfile.new; rm -f Brewfile.new
+brew bundle dump --force --formula --cask --tap --mas --file=Brewfile.new && diff -u Brewfile Brewfile.new; rm -f Brewfile.new
 
 # Commit and push
 git add .
