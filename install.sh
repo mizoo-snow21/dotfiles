@@ -290,6 +290,25 @@ else
 fi
 
 # ==============================================================================
+# Codex CLI Install (Optional)
+# ==============================================================================
+
+echo ""
+if command -v codex &> /dev/null; then
+    echo "✅ Codex CLI already installed ($(codex --version 2>/dev/null | head -1))"
+else
+    echo "📦 Codex CLI is not installed"
+    read -p "Do you want to install Codex CLI now (curl -fsSL https://chatgpt.com/codex/install.sh | sh)? (y/N): " setup_codex
+    if [[ "$setup_codex" =~ ^[Yy]$ ]]; then
+        curl -fsSL https://chatgpt.com/codex/install.sh | sh
+        export PATH="$HOME/.local/bin:$PATH"
+    else
+        echo "⏭️  Skipping Codex CLI install"
+        echo "   You can run it later with: curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+    fi
+fi
+
+# ==============================================================================
 # Cursor CLI Install (Optional)
 # ==============================================================================
 
@@ -317,14 +336,15 @@ if command -v opencode &> /dev/null; then
     echo "✅ opencode already installed ($(opencode --version 2>/dev/null | head -1))"
 else
     echo "📦 opencode is not installed"
-    read -p "Do you want to install opencode now (curl -fsSL https://opencode.ai/install | bash)? (y/N): " setup_opencode
+    # /v2/install が OpenCode 2。/install は OpenCode 1 を入れる
+    read -p "Do you want to install opencode now (curl -fsSL https://opencode.ai/v2/install | bash)? (y/N): " setup_opencode
     if [[ "$setup_opencode" =~ ^[Yy]$ ]]; then
-        curl -fsSL https://opencode.ai/install | bash
+        curl -fsSL https://opencode.ai/v2/install | bash
         export PATH="$HOME/.opencode/bin:$PATH"
         echo "   Next: run 'opencode auth login' for OpenCode Go and any other providers."
     else
         echo "⏭️  Skipping opencode install"
-        echo "   You can run it later with: curl -fsSL https://opencode.ai/install | bash"
+        echo "   You can run it later with: curl -fsSL https://opencode.ai/v2/install | bash"
     fi
 fi
 

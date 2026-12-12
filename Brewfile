@@ -1,5 +1,4 @@
-# opencode も brew に置かない: formula は v1 系。v2 は公式 curl インストーラ（~/.opencode/bin、`opencode upgrade` で自己更新）
-# claude / codex は brew に置かない: claude は native (`claude install`)、codex は mise (npm:@openai/codex) が管理する
+# claude / codex / opencode / pi は brew に置かない: 公式インストーラで入れて自己更新させる（install.sh）。brew の opencode formula は v1 系
 brew "gh"
 brew "mise"
 brew "rtk"

@@ -75,9 +75,13 @@ cd ~/dotfiles
 - Homebrew package management setup
 - Cloud CLIs managed by mise: AWS CLI, Azure CLI, and Google Cloud CLI
 - Language/runtime tools managed by mise: Python, Node.js, Go, uv, and pnpm
-- Node-based CLIs are declared in mise as well (`"npm:<package>" = "latest"` in `.config/mise/config.toml`): codex, gws, gitnexus, portless, pyright, claude-code-monitor. Do not use a bare `npm install -g` — it disappears on the next Node upgrade and shadows the mise-managed copy on PATH
-- opencode is the one exception: the official curl installer (`curl -fsSL https://opencode.ai/install | bash`, offered by `install.sh`) puts it in `~/.opencode/bin` (added to PATH in `.zprofile`) and it updates itself with `opencode upgrade`. Its npm package `@opencode/cli` is too new for mise's `minimumPackageAge` guard, and the Homebrew formula is the v1 line
-- pi is installed the same way: `curl -fsSL https://pi.dev/install.sh | sh` (offered by `install.sh`) installs under `~/.pi/agent` (`install/` and `bin/`) and links `pi` into `~/.local/bin`, and `pi update` keeps it current. The installer pins transitive dependencies; `npm install -g` does not
+- Node-based CLIs are declared in mise as well (`"npm:<package>" = "latest"` in `.config/mise/config.toml`): gws, gitnexus, portless, pyright, claude-code-monitor. Do not use a bare `npm install -g` — it disappears on the next Node upgrade and shadows the mise-managed copy on PATH
+- Agent CLIs that update themselves stay out of mise and Homebrew. Each one comes from its own installer, which `install.sh` offers:
+  - Claude Code: `curl -fsSL https://claude.ai/install.sh | bash` installs `~/.local/bin/claude`. It updates itself
+  - Codex: `curl -fsSL https://chatgpt.com/codex/install.sh | sh` installs `~/.local/bin/codex`. Update it with `codex update`
+  - opencode: `curl -fsSL https://opencode.ai/v2/install | bash` installs `~/.opencode/bin/opencode`, which `.zprofile` adds to PATH. Update it with `opencode upgrade`. `https://opencode.ai/install` and the Homebrew formula install OpenCode 1
+  - pi: `curl -fsSL https://pi.dev/install.sh | sh` installs under `~/.pi/agent` (`install/` and `bin/`) and links `pi` into `~/.local/bin`. Update it with `pi update`. The installer pins transitive dependencies; `npm install -g` does not
+- An npm copy of an agent CLI under mise breaks its updater. Codex takes mise's `node_modules` for a pnpm install, so `codex update` and Orca's Update button run `pnpm add -g` and fail
 - PATH order: `~/.local/bin` is added *before* mise activates, so mise-managed tools win on name collisions (e.g. an installer dropping its own `node` into `~/.local/bin`) and project-level `mise.toml` pins apply as expected
 - Docker Desktop managed by Homebrew cask
 

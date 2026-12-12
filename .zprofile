@@ -10,8 +10,7 @@ elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# opencode は公式 curl インストーラ（~/.opencode/bin）。brew formula は v1 系、npm の @opencode/cli は
-# mise の minimumPackageAge に引っかかるので mise/brew のどちらにも置かない。更新は `opencode upgrade`
+# opencode は公式インストーラが ~/.opencode/bin に入れる（更新は `opencode upgrade`）
 export PATH="$HOME/.opencode/bin:$PATH"
 
 # mise: 非interactiveなコンテキスト(LSPプラグイン起動等)向けにshimsをPATHへ。
