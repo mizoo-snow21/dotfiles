@@ -18,7 +18,7 @@ brew "tesseract-lang"
 cask "stats"
 cask "rectangle"
 cask "brave-browser"
-# Cursor.app。brew 上の cask 名が cursor から変わった
+# 旧 Cursor。アプリ名が Grok Build に変わり、cask 名も cursor から grok-build-app になった
 cask "grok-build-app"
 cask "docker-desktop"
 cask "google-chrome"
