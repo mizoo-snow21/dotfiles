@@ -25,10 +25,14 @@ trust_level = "trusted"
 [projects."/Users/mizoo/Library/Application Support/orca/rate-limit-pty-cwd"]
 trust_level = "trusted"
 
+[tui]
+screen_reader_detection_done = true
+
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
 gpt-6-astra = 4
+"gpt-6.1-sol" = 1
 
 [notice]
 hide_rate_limit_model_nudge = true
