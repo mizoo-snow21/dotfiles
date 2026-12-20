@@ -8,10 +8,22 @@ metadata:
     requires:
       bins:
         - gws
-    cliHelp: "gws sheets --help"
+        - gwscli
+    cliHelp: "gwscli sheets --help"
 ---
 
-# sheets (v4)
+# Sheets
+
+Read `../gws-shared/SKILL.md` first. For read-only lookups use:
+
+```bash
+gwscli sheets get_values --spreadsheetId="$id" --range="$range"
+gwscli sheets get_spreadsheet --spreadsheetId="$id" --fields=spreadsheetId
+```
+
+Limit the A1 range to the requested cells. Read `values` from the first command and `content` from the second.
+
+## Legacy sheets (v4)
 
 > **PREREQUISITE:** Read `../gws-shared/SKILL.md` for auth, global flags, and security rules. If missing, run `gws generate-skills` to create it.
 

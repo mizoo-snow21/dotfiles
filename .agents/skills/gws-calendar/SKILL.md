@@ -8,10 +8,23 @@ metadata:
     requires:
       bins:
         - gws
-    cliHelp: "gws calendar --help"
+        - gwscli
+    cliHelp: "gwscli calendar --help"
 ---
 
-# calendar (v3)
+# Calendar
+
+Read `../gws-shared/SKILL.md` first. Use official read-only commands:
+
+```bash
+gwscli calendar list_calendars --pageSize=250
+gwscli calendar list_events --calendarId=primary --startTime="$start" --endTime="$end"
+gwscli calendar suggest_time --attendeeEmails="$email" --startTime="$start" --endTime="$end" --timeZone=Asia/Tokyo --durationMinutes=30
+```
+
+Use ISO 8601 timestamps with offsets. Lists use `calendars` and `events`, not `items`. Suggestions are not complete free/busy intervals or evidence of invitation delivery. Keep exact free/busy and access-role checks on legacy `gws`.
+
+## Legacy calendar (v3)
 
 > **PREREQUISITE:** Read `../gws-shared/SKILL.md` for auth, global flags, and security rules. If missing, run `gws generate-skills` to create it.
 
