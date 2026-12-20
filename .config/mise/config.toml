@@ -8,6 +8,7 @@ node = "latest"
 # 自己更新する agent CLI（claude / codex / opencode / pi）は宣言しない。公式インストーラで入れて自分で更新させる（install.sh）。
 # npm: で入れると自己更新が壊れる: codex は mise の node_modules を pnpm 管理と誤判定して `pnpm add -g` を打つ
 "npm:@googleworkspace/cli" = "latest"
+"npm:@googleworkspace/gwscli" = "1.0.0"
 # pi-agent-browser が呼ぶ CLI。npm -g だと node を上げるたびに消える
 "npm:agent-browser" = "latest"
 "npm:claude-code-monitor" = "latest"
