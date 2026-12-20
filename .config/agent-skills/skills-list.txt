@@ -6,6 +6,9 @@ intellectronica/agent-skills@context7
 jgraph/drawio-mcp@drawio
 vercel-labs/skills@find-skills
 github/awesome-copilot@github-issues
+googleworkspace/cli@gws-calendar
+googleworkspace/cli@gws-shared
+googleworkspace/cli@gws-sheets
 github/awesome-copilot@playwright-generate-test
 wshobson/agents@python-code-style
 wshobson/agents@python-design-patterns
