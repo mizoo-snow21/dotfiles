@@ -129,33 +129,6 @@
       "installedAt": "2026-07-25T02:33:55.091Z",
       "updatedAt": "2026-07-25T02:33:55.091Z"
     },
-    "gws-calendar": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-calendar/SKILL.md",
-      "skillFolderHash": "62a27859dbdf798c1f7288d04750e743283a6b4f",
-      "installedAt": "2026-07-25T09:27:32.044Z",
-      "updatedAt": "2026-07-25T10:02:16.430Z"
-    },
-    "gws-sheets": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-sheets/SKILL.md",
-      "skillFolderHash": "50758ea65d12833e48361aa541c0acaff0d96f67",
-      "installedAt": "2026-07-25T09:27:42.387Z",
-      "updatedAt": "2026-07-25T10:02:17.892Z"
-    },
-    "gws-shared": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-shared/SKILL.md",
-      "skillFolderHash": "50b50dd1d65c51835c599745c943ada18b187a86",
-      "installedAt": "2026-07-25T09:28:14.170Z",
-      "updatedAt": "2026-07-25T10:02:20.625Z"
-    },
     "azure-ai": {
       "source": "microsoft/azure-skills",
       "sourceType": "github",
