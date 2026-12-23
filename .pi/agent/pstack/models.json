@@ -12,12 +12,12 @@
     ],
     "arena cross-judge pool": [
       "openai/gpt-6.3-astra:xhigh",
-      "anthropic/claude-opus-5-5:xhigh"
+      "anthropic/claude-opus-5-6:xhigh"
     ],
     "swarm workers": "opencode-go/deepseek-v4.1-flash:high",
     "interrogate reviewers": [
       "openai/gpt-6.3-astra:high",
-      "anthropic/claude-opus-5-5:xhigh"
+      "anthropic/claude-opus-5-6:xhigh"
     ]
   }
 }
