@@ -1,0 +1,7 @@
+{
+  "allowBrowserCookies": true,
+  "browserCookies": {
+    "browser": "brave"
+  },
+  "openaiSearchModel": "gpt-6-luna"
+}
