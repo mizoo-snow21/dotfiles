@@ -58,6 +58,8 @@ secrets/
 .claude/remote-settings.json
 .claude/stats-cache.json
 .claude/gh-pr-status-cache.json
+.claude/rm-guard/
+.claude/cc-plugin-buddy/
 
 # skill-creator eval/benchmark scratch output
 .claude/skills/*-workspace/

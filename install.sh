@@ -120,6 +120,8 @@ backup_and_link "$DOTFILES_DIR/.pi/agent/skills" "$HOME/.pi/agent/skills"
 # pstack のロールごとのモデル（/setup-pstack と pstack_config が書く。リンク先へそのまま書き込まれる）
 mkdir -p "$HOME/.pi/agent/pstack"
 backup_and_link "$DOTFILES_DIR/.pi/agent/pstack/models.json" "$HOME/.pi/agent/pstack/models.json"
+# pi-web-access がリンク先へ書き込む設定。API キーは公開リポジトリに載るので書かず、環境変数で渡す
+backup_and_link "$DOTFILES_DIR/.pi/agent/web-search.json" "$HOME/.pi/agent/web-search.json"
 mkdir -p "$HOME/.pi/agent/extensions"
 for ext in "$DOTFILES_DIR"/.pi/agent/extensions/*.ts; do
   backup_and_link "$ext" "$HOME/.pi/agent/extensions/$(basename "$ext")"
@@ -145,6 +147,12 @@ if command -v mise &> /dev/null; then
         (cd "$DOTFILES_DIR/.config/opencode" && npm install --silent --no-audit --no-fund)
         echo "✅ opencode plugin dependencies installed"
     fi
+    # Python は 3.12 に固定する（今どちらも動く版。新しい版では依存の wheel が無いことがある）
+    for tool in browser-use "git+https://github.com/kazukinagata/shinkoku@607574d"; do
+        if ! mise exec uv -- uv tool install --python 3.12 "$tool"; then
+            echo "⚠️  uv tool install failed: $tool"
+        fi
+    done
 else
     echo "⚠️  mise not found. Skipping mise tool installation."
 fi

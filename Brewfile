@@ -32,5 +32,7 @@ cask "stablyai/orca/orca"
 cask "cmux"
 cask "drawio"
 cask "obs"
+cask "session-manager-plugin"
+cask "cuadriver"
 # antigravity: GUI .app ではなく CLI のみ。mise(aqua) にもあるが brew に寄せる
 cask "antigravity-cli"
