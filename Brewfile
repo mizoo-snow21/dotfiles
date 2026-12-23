@@ -1,4 +1,5 @@
 # claude / codex / opencode / pi は brew に置かない: 公式インストーラで入れて自己更新させる（install.sh）。brew の opencode formula は v1 系
+brew "bash"
 brew "gh"
 brew "mise"
 brew "rtk"
