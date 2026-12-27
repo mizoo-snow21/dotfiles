@@ -390,8 +390,10 @@ if command -v pi &> /dev/null; then
         npm:pi-web-access
         npm:pi-agent-browser
         git:github.com/Andy8647/pi-tidy
-        npm:pi-auto-compact
         npm:@upstash/context7-pi
+        npm:pi-cache-optimizer
+        # 先に読み込まれた拡張の変更しか要約リクエストに写せないので、最後に置く
+        npm:pi-cached-compaction
     )
     echo "🔌 pi packages setup available"
     read -p "Do you want to install pi packages now? (y/N): " setup_pi_pkgs
